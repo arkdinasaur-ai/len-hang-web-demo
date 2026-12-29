@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lên Hàng v2 — Ứng dụng cho người đi câu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Clean, jargon-free sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand" onclick="App.navigate('home')">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none">
+            <path d="M5 23C10 14 21 9 31 11" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M27 11C28 16 24 22 19 25" stroke="#fbbf24" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="19" cy="25" r="2.6" fill="#fbbf24"/>
+            <path d="M4 28C8 25 12 31 16 28C20 25 24 31 28 28C30 26.5 32 27 33 28" stroke="#5eead4" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-name">Lên Hàng<span class="badge-v2">v2</span></div>
+          <div class="brand-sub">Đi câu dễ dàng hơn mỗi ngày</div>
+        </div>
+      </div>
+
+      <nav class="nav-list" id="navList">
+        <button class="nav-item active" data-tab="home">
+          <span class="nav-icon">🏠</span><span>Trang chủ</span>
+        </button>
+        <button class="nav-item" data-tab="spots">
+          <span class="nav-icon">🗺️</span><span>Tìm hồ câu</span>
+        </button>
+        <button class="nav-item" data-tab="buddies">
+          <span class="nav-icon">🤝</span><span>Tìm bạn câu</span>
+          <span class="nav-badge" id="navMeetupBadge" style="display:none">0</span>
+        </button>
+        <button class="nav-item" data-tab="trips">
+          <span class="nav-icon">📓</span><span>Nhật ký câu</span>
+        </button>
+        <button class="nav-item" data-tab="points">
+          <span class="nav-icon">⭐</span><span>Điểm & Xếp hạng</span>
+          <span class="nav-badge gold" id="navQuestBadge" style="display:none">0</span>
+        </button>
+        <button class="nav-item" data-tab="community">
+          <span class="nav-icon">💬</span><span>Live & Nhóm</span>
+        </button>
+        <button class="nav-item" data-tab="shop">
+          <span class="nav-icon">🎁</span><span>Cửa hàng & Ưu đãi</span>
+          <span class="nav-badge" id="navCartBadge" style="display:none">0</span>
+        </button>
+        <button class="nav-item" data-tab="help">
+          <span class="nav-icon">❓</span><span>Hồ sơ & Trợ giúp</span>
+        </button>
+      </nav>
+
+      <button class="help-shortcut" onclick="App.openOnboarding()">
+        <span>✨</span>
+        <span>Xem lại hướng dẫn người mới</span>
+      </button>
+    </aside>
+
+    <!-- Main area -->
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn mobile-menu-btn" onclick="App.toggleSidebar()" aria-label="Menu">☰</button>
+          <div class="search-wrap">
+            <span>🔍</span>
+            <input type="text" id="globalSearch" placeholder="Tìm hồ câu, kinh nghiệm, câu hỏi..." />
+          </div>
+          <div class="region-select-wrap">
+            <span>📍</span>
+            <select id="globalRegion">
+              <option value="all">Toàn quốc</option>
+              <option value="bac">Miền Bắc</option>
+              <option value="trung">Miền Trung</option>
+              <option value="nam">Miền Nam</option>
+              <option value="tay">Miền Tây</option>
+            </select>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <button class="btn btn-outline btn-sm" onclick="App.navigate('help')" title="Hỏi đáp nhanh">? Hướng dẫn</button>
+          <button class="btn btn-primary btn-sm" onclick="App.openPostModal()">+ Đăng chiến tích</button>
+          <div class="points-pill" onclick="App.navigate('points')" title="Xem quy tắc tính điểm & cấp bậc">
+            <span>🪙</span><strong id="topPoints">0</strong><small>điểm</small>
+          </div>
+          <div class="user-pill" onclick="App.navigate('help')">
+            <div class="avatar avatar-sm" id="topAvatar">MQ</div>
+            <div class="user-pill-info">
+              <div id="topUserName">Cần thủ</div>
+              <small id="topUserTier">Cao Thủ</small>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="content" id="viewContainer"></main>
+    </div>
+  </div>
+
+  <!-- Modal Root -->
+  <div class="modal-backdrop" id="modalBackdrop" onclick="if(event.target===this) App.closeModal()">
+    <div class="modal" id="modalContent"></div>
+  </div>
+
+  <!-- Cart Drawer -->
+  <div class="drawer-backdrop" id="cartBackdrop" onclick="if(event.target===this) App.toggleCart(false)">
+    <div class="drawer" id="cartDrawer"></div>
+  </div>
+
+  <!-- Toast Stack -->
+  <div class="toast-stack" id="toastStack"></div>
+
+  <script>window.LH_DEMO_VERSION="v2";</script>
+  <script src="./seed-data.js"></script>
+  <script src="./mock-api.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

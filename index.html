@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lên Hàng — Bản Demo Online (So sánh v1 & v2)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh;
+      font-family: "Be Vietnam Pro", system-ui, sans-serif;
+      background: radial-gradient(circle at 18% 12%, #0e3844 0%, #06131a 52%, #040d12 100%);
+      color: #eef7f6;
+      display: grid; place-items: center; padding: 28px 18px;
+    }
+    .wrap { max-width: 960px; width: 100%; }
+    .hero { text-align: center; margin-bottom: 30px; }
+    .pill {
+      display: inline-block; padding: 5px 14px; border-radius: 999px;
+      background: rgba(20,184,166,0.16); border: 1px solid rgba(45,212,191,0.35);
+      color: #5eead4; font-size: 0.78rem; font-weight: 700; margin-bottom: 12px;
+    }
+    h1 { margin: 0 0 8px; font-size: clamp(1.9rem, 4vw, 2.6rem); letter-spacing: -0.02em; }
+    .sub { color: #9eb9c0; margin: 0 auto; max-width: 600px; font-size: 0.96rem; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .card {
+      background: rgba(12, 31, 41, 0.88);
+      border: 1px solid rgba(148, 210, 214, 0.18);
+      border-radius: 22px; padding: 26px;
+      display: flex; flex-direction: column; gap: 14px;
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+    .card:hover { transform: translateY(-3px); border-color: #2dd4bf; }
+    .card.v2 { border-color: rgba(245, 158, 11, 0.45); background: linear-gradient(160deg, rgba(20, 48, 56, 0.94), rgba(12, 31, 41, 0.94)); }
+    .badge {
+      align-self: flex-start; font-size: 0.74rem; font-weight: 800;
+      padding: 4px 11px; border-radius: 999px;
+      background: rgba(20,184,166,0.18); color: #5eead4;
+    }
+    .card.v2 .badge { background: rgba(245,158,11,0.2); color: #fcd34d; }
+    h2 { margin: 0; font-size: 1.35rem; }
+    ul { margin: 0; padding-left: 18px; color: #c7dfe3; font-size: 0.88rem; line-height: 1.75; flex: 1; }
+    .btn {
+      display: inline-flex; justify-content: center; align-items: center; gap: 8px;
+      padding: 12px 18px; border-radius: 12px; font-weight: 800; font-size: 0.94rem;
+      text-decoration: none; transition: filter 0.15s;
+    }
+    .btn-v1 { background: rgba(20,184,166,0.22); border: 1px solid #14b8a6; color: #5eead4; }
+    .btn-v2 { background: linear-gradient(135deg, #fbbf24, #f59e0b); color: #241300; }
+    .btn:hover { filter: brightness(1.08); }
+    .foot { text-align: center; color: #718f97; font-size: 0.8rem; margin-top: 26px; }
+    @media (max-width: 720px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <div class="pill">🎣 Bản mô phỏng trực tuyến — Chạy ngay trên trình duyệt</div>
+      <h1>Lên Hàng — So sánh phiên bản v1 & v2</h1>
+      <p class="sub">Chọn phiên bản bạn muốn trải nghiệm. Mọi thao tác (đăng chiến tích, check-in, tạo lịch hẹn, ghi nhật ký, đổi ưu đãi...) đều tương tác thật và lưu ngay trên trình duyệt.</p>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <span class="badge">Bản gốc (cổng 8080)</span>
+        <h2>Lên Hàng v1</h2>
+        <ul>
+          <li>Phiên bản đầu tiên với đầy đủ hệ sinh thái cộng đồng câu cá.</li>
+          <li>Bản đồ hồ câu, livestream, nhóm chat, nhiệm vụ, bảng xếp hạng.</li>
+          <li>Cửa hàng đồ câu, giải đấu & đổi voucher.</li>
+          <li>Hiển thị trực tiếp thông tin kỹ thuật & công thức C.</li>
+        </ul>
+        <a class="btn btn-v1" href="./v1/index.html">Mở bản v1 →</a>
+      </div>
+
+      <div class="card v2">
+        <span class="badge">Bản tinh chỉnh mới (cổng 8081)</span>
+        <h2>Lên Hàng v2 ★</h2>
+        <ul>
+          <li>Trang chủ tối giản, tiếng Việt đời thường, ẩn thông tin kỹ thuật.</li>
+          <li><strong>Hướng dẫn lần đầu 3 bước</strong> & <strong>Hỏi đáp nhanh (FAQ)</strong>.</li>
+          <li><strong>Quy tắc tính điểm, 6 cấp bậc</strong> & <strong>xác thực chiến tích</strong>.</li>
+          <li><strong>Tìm bạn câu</strong> theo lịch rảnh & tạo lịch hẹn đi câu.</li>
+          <li>Hồ câu có <strong>độ đông đúc, độ yên tĩnh</strong> & lọc theo nhu cầu.</li>
+          <li><strong>Nhật ký câu</strong> (mồi, thời gian, thời tiết, sản lượng) + 3 biểu đồ.</li>
+          <li><strong>Ẩn nhiệm vụ</strong> & tùy chỉnh thông báo + Không làm phiền.</li>
+        </ul>
+        <a class="btn btn-v2" href="./v2/index.html">Mở bản v2 (khuyên dùng) →</a>
+      </div>
+    </div>
+
+    <div class="foot">Gợi ý: góc dưới bên trái mỗi phiên bản có thanh chuyển nhanh giữa <strong>v1 ↔ v2</strong> và nút <strong>Reset</strong> đưa dữ liệu về ban đầu.</div>
+  </div>
+</body>
+</html>

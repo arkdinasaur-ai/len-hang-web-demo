@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lên Hàng — Hệ Sinh Thái Cần Thủ Việt Nam</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+
+  <div class="app-shell">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand" onclick="App.navigate('feed')">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none">
+            <path d="M5 24C10 15 21 10 31 12" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M27 12C28 17 24 23 19 26" stroke="#fbbf24" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="19" cy="26" r="2.6" fill="#fbbf24"/>
+            <path d="M4 28C8 25 12 31 16 28C20 25 24 31 28 28C30 26.5 32 27 33 28" stroke="#5eead4" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-name">Lên Hàng<span class="dot">!</span></div>
+          <div class="brand-sub">Hệ sinh thái cần thủ Việt</div>
+        </div>
+      </div>
+
+      <nav class="nav-list" id="navList">
+        <button class="nav-item active" data-tab="feed">
+          <span class="nav-icon">🌊</span>
+          <span>Bảng tin cộng đồng</span>
+        </button>
+        <button class="nav-item" data-tab="live">
+          <span class="nav-icon">📡</span>
+          <span>Live & Nhóm Chat</span>
+          <span class="nav-badge live-dot" id="navLiveBadge">3</span>
+        </button>
+        <button class="nav-item" data-tab="map">
+          <span class="nav-icon">🗺️</span>
+          <span>Bản đồ hồ câu</span>
+        </button>
+        <button class="nav-item" data-tab="game">
+          <span class="nav-icon">🏆</span>
+          <span>Nhiệm vụ & Xếp hạng</span>
+          <span class="nav-badge gold" id="navQuestBadge" style="display:none">0</span>
+        </button>
+        <button class="nav-item" data-tab="shop">
+          <span class="nav-icon">🛒</span>
+          <span>Cửa hàng đồ câu</span>
+          <span class="nav-badge" id="navCartBadge" style="display:none">0</span>
+        </button>
+        <button class="nav-item" data-tab="events">
+          <span class="nav-icon">🎟️</span>
+          <span>Giải đấu & Voucher</span>
+        </button>
+        <button class="nav-item" data-tab="profile">
+          <span class="nav-icon">⚙️</span>
+          <span>Hồ sơ & Engine C</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-card">
+        <div class="sidebar-card-title">Lộ trình phát triển</div>
+        <div class="roadmap-mini">
+          <div class="rm-step done"><span>1</span> MVP Bản đồ & Feed</div>
+          <div class="rm-step done"><span>2</span> Nhiệm vụ & Voucher</div>
+          <div class="rm-step active"><span>3</span> Live, Chat & Shop</div>
+        </div>
+      </div>
+
+      <div class="engine-pill" id="engineStatusPill" onclick="App.navigate('profile')" title="Xem kiến trúc Python + C">
+        <span class="pulse-dot"></span>
+        <span id="engineStatusText">Đang tải engine...</span>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn mobile-menu-btn" onclick="App.toggleSidebar()" aria-label="Menu">☰</button>
+          <div class="search-wrap">
+            <span>🔍</span>
+            <input type="text" id="globalSearch" placeholder="Tìm chiến tích, mẹo câu, loài cá, tên hồ..." />
+          </div>
+          <div class="region-select-wrap">
+            <span>📍</span>
+            <select id="globalRegion">
+              <option value="all">Toàn quốc</option>
+              <option value="bac">Miền Bắc (Hà Nội)</option>
+              <option value="trung">Miền Trung (Đà Nẵng)</option>
+              <option value="nam">Miền Nam (TP.HCM)</option>
+              <option value="tay">Miền Tây (Cần Thơ)</option>
+            </select>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <button class="btn btn-primary btn-sm" onclick="App.openPostModal()">+ Đăng chiến tích</button>
+          <div class="points-pill" onclick="App.navigate('events')" title="Điểm thưởng Loyalty">
+            <span>🪙</span>
+            <strong id="topPoints">0</strong>
+            <small>điểm</small>
+          </div>
+          <div class="user-pill" onclick="App.navigate('profile')">
+            <div class="avatar avatar-sm" id="topAvatar">MQ</div>
+            <div class="user-pill-info">
+              <div id="topUserName">Cần thủ</div>
+              <small id="topUserTier">Cao Thủ</small>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="content" id="viewContainer">
+        <!-- Dynamic views render here -->
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal Root -->
+  <div class="modal-backdrop" id="modalBackdrop" onclick="if(event.target===this) App.closeModal()">
+    <div class="modal" id="modalContent"></div>
+  </div>
+
+  <!-- Cart Drawer -->
+  <div class="drawer-backdrop" id="cartBackdrop" onclick="if(event.target===this) App.toggleCart(false)">
+    <div class="drawer" id="cartDrawer"></div>
+  </div>
+
+  <!-- Toast Stack -->
+  <div class="toast-stack" id="toastStack"></div>
+
+  <script>window.LH_DEMO_VERSION="v1";</script>
+  <script src="./seed-data.js"></script>
+  <script src="./mock-api.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
